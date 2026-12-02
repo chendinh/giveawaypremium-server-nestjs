@@ -94,7 +94,11 @@
         
         <div class="footer">            
             <p>
-               Give Away Premium Quận 1 xin thông báo, quý khách hiện có mã ký gửi hàng hóa được tổng kết vào <%= timeGetMoney; %> 
+               Give Away Premium Quận 1 xin thông báo, quý khách hiện có mã ký gửi hàng hóa được tổng kết từ ngày 20 đến <%
+  var _m = String(timeGetMoney || '').trim().split(/\s+/)[0].match(/^(\d{1,2})[-\/](\d{1,2})[-\/](\d{4})$/);
+  var _txt = timeGetMoney;
+  if (_m) { _txt = new Date(Number(_m[3]), Number(_m[2]), 0).getDate() + '-' + ('0' + Number(_m[2])).slice(-2) + '-' + _m[3]; }
+%><%= _txt %> 
             </p>
 
             <p>
