@@ -98,7 +98,15 @@
             <p> <%= 'Số lượng: ' + numberOfProduct; %></p>
             <p> <%= 'Ngân hàng đăng ký: ' + bankName ;%></p>
             <p> <%= 'ID Ngân hàng: ' + bankId;%></p>
-            <p> <%= 'Ngày tổng kết: từ ngày 20 đến ' + timeGetMoney ;%></p>
+            <p> <%
+  var _m = String(timeGetMoney || '').trim().split(/\s+/)[0].match(/^(\d{1,2})[-\/](\d{1,2})[-\/](\d{4})$/);
+  var _txt = timeGetMoney;
+  if (_m) {
+    var _last = new Date(Number(_m[3]), Number(_m[2]), 0).getDate();
+    var _mm = ('0' + Number(_m[2])).slice(-2);
+    _txt = 'từ ngày 20 đến ' + _last + '-' + _mm + '-' + _m[3];
+  }
+%><%= 'Ngày tổng kết: ' + _txt %></p>
         </div>
 
         <div class="content">
