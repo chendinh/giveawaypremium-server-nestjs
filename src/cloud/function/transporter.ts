@@ -163,7 +163,9 @@ export const cancelOrderAction = async (
     await transporter.save(
       {
         status: status || 'CANCELLED',
-        res: response,
+        // Giữ nguyên `res` (chứa ORDER_NUMBER) để webhook còn tìm được đơn sau khi hủy;
+        // kết quả hủy lưu riêng ở cancelRes.
+        cancelRes: response,
       },
       { useMasterKey: true }
     );

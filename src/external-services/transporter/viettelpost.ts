@@ -587,6 +587,22 @@ export class ViettelPost implements Transporter {
    * Chỉ hủy được khi ORDER_STATUS < 200 (và khác 105, 107)
    */
   public async cancelOrder(orderNumber: string): Promise<unknown> {
+    // VTP cần vài giây để ghi nhận đơn mới tạo: hủy ngay sẽ báo "không tồn tại" → thử lại
+    const MAX_ATTEMPTS = 4;
+    for (let attempt = 1; ; attempt++) {
+      try {
+        return await this.cancelOrderOnce(orderNumber);
+      } catch (error) {
+        const retryable = /không tồn tại|trạng thái đã bị thay đổi/i.test(
+          (error as Error)?.message ?? ''
+        );
+        if (!retryable || attempt >= MAX_ATTEMPTS) throw error;
+        await new Promise(r => setTimeout(r, 3000));
+      }
+    }
+  }
+
+  private async cancelOrderOnce(orderNumber: string): Promise<unknown> {
     try {
       const body: ViettelPostUpdateOrderReq = {
         TYPE: 4,
